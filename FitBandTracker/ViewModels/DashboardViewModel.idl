@@ -1,0 +1,29 @@
+namespace FitBandTracker
+{
+    [default_interface]
+    runtimeclass DashboardViewModel : Microsoft.UI.Xaml.Data.INotifyPropertyChanged
+    {
+        DashboardViewModel();
+
+        Int32 Steps;
+        Int32 StepGoal;
+        Double StepProgress;
+        Int32 HeartRate;
+        String HeartRateZoneText;
+        Int32 Calories;
+        Int32 CalorieGoal;
+        Double Distance;
+        Int32 SleepScore;
+        String SleepDuration;
+        Int32 ActiveMinutes;
+        Int32 ActiveGoal;
+        Boolean IsDeviceConnected;
+        String StepsDisplay;
+        String CaloriesDisplay;
+        String DistanceDisplay;
+        String HeartRateDisplay;
+        String ActiveMinutesDisplay;
+
+        Microsoft.UI.Xaml.Input.ICommand ConnectCommand{ get; };
+    }
+}

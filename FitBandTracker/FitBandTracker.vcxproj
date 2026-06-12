@@ -1,0 +1,324 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+    <DesktopCompatible>true</DesktopCompatible>
+  </PropertyGroup>
+
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{B5A1F3E2-4C7D-4E8A-9F2B-1A3C5D7E9F0B}</ProjectGuid>
+    <RootNamespace>FitBandTracker</RootNamespace>
+    <ProjectName>FitBandTracker</ProjectName>
+    <MinimumVisualStudioVersion>17.0</MinimumVisualStudioVersion>
+    <AppContainerApplication>false</AppContainerApplication>
+    <AppxPackage>true</AppxPackage>
+    <MsixPackageSupport>true</MsixPackageSupport>
+    <AppxIntermediateExtension>.appx</AppxIntermediateExtension>
+    <WindowsPackageType>None</WindowsPackageType>
+    <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
+    <ApplicationType>Windows Store</ApplicationType>
+    <ApplicationTypeRevision>10.0</ApplicationTypeRevision>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+    <WindowsTargetPlatformMinVersion>10.0.19041.0</WindowsTargetPlatformMinVersion>
+    <UseWinUI>true</UseWinUI>
+    <EnableMsixTooling>true</EnableMsixTooling>
+    <CppWinRTOptimized>false</CppWinRTOptimized>
+    <CppWinRTRootNamespaceAutoMerge>true</CppWinRTRootNamespaceAutoMerge>
+    <CppWinRTGenerateWindowsMetadata>true</CppWinRTGenerateWindowsMetadata>
+    <MinimalCoreWin>true</MinimalCoreWin>
+    <DesktopCompatible>true</DesktopCompatible>
+    <TargetName>$(RootNamespace)</TargetName>
+    <DefaultLanguage>en-US</DefaultLanguage>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+  </PropertyGroup>
+  <Import Project="..\packages\Microsoft.Windows.SDK.BuildTools.10.0.26100.1\build\Microsoft.Windows.SDK.BuildTools.props" Condition="Exists('..\packages\Microsoft.Windows.SDK.BuildTools.10.0.26100.1\build\Microsoft.Windows.SDK.BuildTools.props')" />
+  <Import Project="..\packages\Microsoft.Windows.CppWinRT.2.0.240405.15\build\native\Microsoft.Windows.CppWinRT.props" Condition="Exists('..\packages\Microsoft.Windows.CppWinRT.2.0.240405.15\build\native\Microsoft.Windows.CppWinRT.props')" />
+  <Import Project="..\packages\Microsoft.WindowsAppSDK.1.5.240607001\build\native\Microsoft.WindowsAppSDK.props" Condition="Exists('..\packages\Microsoft.WindowsAppSDK.1.5.240607001\build\native\Microsoft.WindowsAppSDK.props')" />
+
+  <PropertyGroup>
+    <CppWinRTPath>$(MSBuildThisFileDirectory)..\packages\Microsoft.Windows.CppWinRT.2.0.240405.15\bin\</CppWinRTPath>
+  </PropertyGroup>
+
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+
+  <ImportGroup Label="Shared">
+  </ImportGroup>
+
+  <ImportGroup Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+
+  <PropertyGroup Label="UserMacros" />
+
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
+      <AdditionalIncludeDirectories>$(ProjectDir);$(IntDir);$(IntDir)Views;$(IntDir)Generated Files;$(IntDir)Generated Files\Views;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <AdditionalOptions>/bigobj /FS %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <AdditionalDependencies>winsqlite3.lib;shell32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+
+  <ItemDefinitionGroup Condition="'$(Configuration)'=='Debug'">
+    <ClCompile>
+      <Optimization>Disabled</Optimization>
+      <PreprocessorDefinitions>_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+    </ClCompile>
+  </ItemDefinitionGroup>
+
+  <ItemDefinitionGroup Condition="'$(Configuration)'=='Release'">
+    <ClCompile>
+      <Optimization>MaxSpeed</Optimization>
+      <PreprocessorDefinitions>NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+  </ItemDefinitionGroup>
+
+  <!-- Precompiled Header -->
+  <ItemGroup>
+    <ClInclude Include="pch.h" />
+    <ClCompile Include="pch.cpp">
+      <PrecompiledHeader>Create</PrecompiledHeader>
+    </ClCompile>
+  </ItemGroup>
+
+  <!-- IDL Files -->
+  <ItemGroup>
+    <Midl Include="App.idl" />
+    <Midl Include="MainWindow.idl" />
+    <Midl Include="XamlMetaDataProvider.idl" />
+    <Midl Include="Views\DashboardPage.idl" />
+    <Midl Include="Views\ActivityPage.idl" />
+    <Midl Include="Views\SleepPage.idl" />
+    <Midl Include="Views\HistoryPage.idl" />
+    <Midl Include="Views\GoalsPage.idl" />
+    <Midl Include="Views\SettingsPage.idl" />
+    <Midl Include="ViewModels\DashboardViewModel.idl" />
+    <Midl Include="ViewModels\ActivityViewModel.idl" />
+    <Midl Include="ViewModels\SleepViewModel.idl" />
+    <Midl Include="ViewModels\HistoryViewModel.idl" />
+    <Midl Include="ViewModels\GoalsViewModel.idl" />
+    <Midl Include="ViewModels\SettingsViewModel.idl" />
+  </ItemGroup>
+
+  <!-- XAML Pages -->
+  <ItemGroup>
+    <ApplicationDefinition Include="App.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </ApplicationDefinition>
+    <Page Include="MainWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\DashboardPage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\ActivityPage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\SleepPage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\HistoryPage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\GoalsPage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\SettingsPage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+
+  <!-- App & MainWindow -->
+  <ItemGroup>
+    <ClInclude Include="App.xaml.h">
+      <DependentUpon>App.xaml</DependentUpon>
+    </ClInclude>
+    <ClCompile Include="App.xaml.cpp">
+      <DependentUpon>App.xaml</DependentUpon>
+    </ClCompile>
+    <ClCompile Include="XamlMetaDataProvider.cpp" />
+    <ClInclude Include="MainWindow.xaml.h">
+      <DependentUpon>MainWindow.xaml</DependentUpon>
+    </ClInclude>
+    <ClCompile Include="MainWindow.xaml.cpp">
+      <DependentUpon>MainWindow.xaml</DependentUpon>
+    </ClCompile>
+  </ItemGroup>
+
+  <!-- Models (header only) -->
+  <ItemGroup>
+    <ClInclude Include="Models\FitnessData.h" />
+    <ClInclude Include="Models\SleepData.h" />
+    <ClInclude Include="Models\WorkoutData.h" />
+    <ClInclude Include="Models\GoalData.h" />
+    <ClInclude Include="Models\UserProfile.h" />
+    <ClInclude Include="Models\DataModels.h" />
+  </ItemGroup>
+
+  <!-- ViewModels -->
+  <ItemGroup>
+    <ClInclude Include="ViewModels\ViewModelBase.h" />
+    <ClInclude Include="ViewModels\RelayCommand.h" />
+    <ClInclude Include="ViewModels\DashboardViewModel.h" />
+    <ClCompile Include="ViewModels\DashboardViewModel.cpp" />
+    <ClInclude Include="ViewModels\ActivityViewModel.h" />
+    <ClCompile Include="ViewModels\ActivityViewModel.cpp" />
+    <ClInclude Include="ViewModels\SleepViewModel.h" />
+    <ClCompile Include="ViewModels\SleepViewModel.cpp" />
+    <ClInclude Include="ViewModels\HistoryViewModel.h" />
+    <ClCompile Include="ViewModels\HistoryViewModel.cpp" />
+    <ClInclude Include="ViewModels\GoalsViewModel.h" />
+    <ClCompile Include="ViewModels\GoalsViewModel.cpp" />
+    <ClInclude Include="ViewModels\SettingsViewModel.h" />
+    <ClCompile Include="ViewModels\SettingsViewModel.cpp" />
+  </ItemGroup>
+
+  <!-- Views -->
+  <ItemGroup>
+    <ClInclude Include="Views\DashboardPage.xaml.h">
+      <DependentUpon>Views\DashboardPage.xaml</DependentUpon>
+    </ClInclude>
+    <ClCompile Include="Views\DashboardPage.xaml.cpp">
+      <DependentUpon>Views\DashboardPage.xaml</DependentUpon>
+    </ClCompile>
+    <ClInclude Include="Views\ActivityPage.xaml.h">
+      <DependentUpon>Views\ActivityPage.xaml</DependentUpon>
+    </ClInclude>
+    <ClCompile Include="Views\ActivityPage.xaml.cpp">
+      <DependentUpon>Views\ActivityPage.xaml</DependentUpon>
+    </ClCompile>
+    <ClInclude Include="Views\SleepPage.xaml.h">
+      <DependentUpon>Views\SleepPage.xaml</DependentUpon>
+    </ClInclude>
+    <ClCompile Include="Views\SleepPage.xaml.cpp">
+      <DependentUpon>Views\SleepPage.xaml</DependentUpon>
+    </ClCompile>
+    <ClInclude Include="Views\HistoryPage.xaml.h">
+      <DependentUpon>Views\HistoryPage.xaml</DependentUpon>
+    </ClInclude>
+    <ClCompile Include="Views\HistoryPage.xaml.cpp">
+      <DependentUpon>Views\HistoryPage.xaml</DependentUpon>
+    </ClCompile>
+    <ClInclude Include="Views\GoalsPage.xaml.h">
+      <DependentUpon>Views\GoalsPage.xaml</DependentUpon>
+    </ClInclude>
+    <ClCompile Include="Views\GoalsPage.xaml.cpp">
+      <DependentUpon>Views\GoalsPage.xaml</DependentUpon>
+    </ClCompile>
+    <ClInclude Include="Views\SettingsPage.xaml.h">
+      <DependentUpon>Views\SettingsPage.xaml</DependentUpon>
+    </ClInclude>
+    <ClCompile Include="Views\SettingsPage.xaml.cpp">
+      <DependentUpon>Views\SettingsPage.xaml</DependentUpon>
+    </ClCompile>
+  </ItemGroup>
+
+  <!-- Services -->
+  <ItemGroup>
+    <ClInclude Include="Services\DatabaseService.h" />
+    <ClCompile Include="Services\DatabaseService.cpp" />
+    <ClInclude Include="Services\NavigationService.h" />
+    <ClInclude Include="Services\SimulatorService.h" />
+    <ClCompile Include="Services\SimulatorService.cpp" />
+    <ClInclude Include="Services\NotificationService.h" />
+    <ClInclude Include="Services\ExportService.h" />
+  </ItemGroup>
+
+  <!-- Helpers -->
+  <ItemGroup>
+    <ClInclude Include="Helpers\Formatters.h" />
+    <ClInclude Include="Helpers\ThemeHelper.h" />
+    <ClInclude Include="Helpers\DataGenerator.h" />
+    <ClCompile Include="Helpers\DataGenerator.cpp" />
+  </ItemGroup>
+
+  <!-- Chart Assets (Content files copied to output) -->
+  <ItemGroup>
+    <Content Include="Charts\chart_host.html">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Charts\charts.js">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Charts\chart_theme.css">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+  <!-- Assets -->
+  <ItemGroup>
+    <Content Include="Assets\LockScreenLogo.scale-200.png" />
+    <Content Include="Assets\SplashScreen.scale-200.png" />
+    <Content Include="Assets\Square44x44Logo.scale-200.png" />
+    <Content Include="Assets\Square44x44Logo.targetsize-24_altform-unplated.png" />
+    <Content Include="Assets\Square150x150Logo.scale-200.png" />
+    <Content Include="Assets\StoreLogo.png" />
+    <Content Include="Assets\Wide310x150Logo.scale-200.png" />
+  </ItemGroup>
+
+  <!-- Package Manifest -->
+  <!-- NuGet packages.config -->
+  <ItemGroup>
+    <None Include="packages.config" />
+  </ItemGroup>
+
+  <!-- Msix Project Capability -->
+  <ItemGroup Condition="'$(DisableMsixProjectCapabilityAddedByProject)'!='true' and '$(EnableMsixTooling)'=='true'">
+    <ProjectCapability Include="Msix"/>
+  </ItemGroup>
+
+  <PropertyGroup Condition="'$(DisableHasPackageAndPublishMenuAddedByProject)'!='true' and '$(EnableMsixTooling)'=='true'">
+    <HasPackageAndPublishMenu>true</HasPackageAndPublishMenu>
+  </PropertyGroup>
+
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+    <Import Project="..\packages\Microsoft.Windows.CppWinRT.2.0.240405.15\build\native\Microsoft.Windows.CppWinRT.targets" Condition="Exists('..\packages\Microsoft.Windows.CppWinRT.2.0.240405.15\build\native\Microsoft.Windows.CppWinRT.targets')" />
+    <Import Project="..\packages\Microsoft.WindowsAppSDK.1.5.240607001\build\native\Microsoft.WindowsAppSDK.targets" Condition="Exists('..\packages\Microsoft.WindowsAppSDK.1.5.240607001\build\native\Microsoft.WindowsAppSDK.targets')" />
+    <Import Project="..\packages\Microsoft.Windows.SDK.BuildTools.10.0.26100.1\build\Microsoft.Windows.SDK.BuildTools.targets" Condition="Exists('..\packages\Microsoft.Windows.SDK.BuildTools.10.0.26100.1\build\Microsoft.Windows.SDK.BuildTools.targets')" />
+  </ImportGroup>
+  <PropertyGroup>
+    <RedirectionTarget>8.21</RedirectionTarget>
+  </PropertyGroup>
+  <Import Project="$(MSBuildExtensionsPath)\Microsoft\WindowsXaml\v$(VisualStudioVersion)\Microsoft.Windows.UI.Xaml.CPP.Targets" />
+  <Target Name="TestPrintItems" BeforeTargets="PrepareForBuild">
+    <Message Text="=== XAML PAGES IDENTIFIED IN BUILD ===" Importance="High" />
+    <Message Text="Page: %(Page.Identity)" Importance="High" />
+    <Message Text="ApplicationDefinition: %(ApplicationDefinition.Identity)" Importance="High" />
+  </Target>
+</Project>

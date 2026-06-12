@@ -1,0 +1,11 @@
+import "ViewModels/DashboardViewModel.idl";
+
+namespace FitBandTracker
+{
+    [default_interface]
+    runtimeclass DashboardPage : Microsoft.UI.Xaml.Controls.Page
+    {
+        DashboardPage();
+        FitBandTracker.DashboardViewModel ViewModel{ get; };
+    }
+}

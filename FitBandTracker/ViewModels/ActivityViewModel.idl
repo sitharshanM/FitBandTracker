@@ -1,0 +1,18 @@
+namespace FitBandTracker
+{
+    [default_interface]
+    runtimeclass ActivityViewModel : Microsoft.UI.Xaml.Data.INotifyPropertyChanged
+    {
+        ActivityViewModel();
+        Int32 TodaySteps;
+        Int32 TodayCalories;
+        Double TodayDistance;
+        Int32 TodayActiveMinutes;
+        Boolean IsWorkoutActive;
+        String WorkoutElapsedTime;
+        String ActiveWorkoutType;
+        Int32 CurrentHeartRate;
+        Microsoft.UI.Xaml.Input.ICommand StartWorkoutCommand{ get; };
+        Microsoft.UI.Xaml.Input.ICommand StopWorkoutCommand{ get; };
+    }
+}

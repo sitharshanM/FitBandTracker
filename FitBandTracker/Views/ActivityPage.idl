@@ -1,0 +1,2 @@
+import "ViewModels/ActivityViewModel.idl";
+namespace FitBandTracker { [default_interface] runtimeclass ActivityPage : Microsoft.UI.Xaml.Controls.Page { ActivityPage(); FitBandTracker.ActivityViewModel ViewModel{ get; }; } }

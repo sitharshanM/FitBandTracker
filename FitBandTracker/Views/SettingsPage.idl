@@ -1,0 +1,2 @@
+﻿import "ViewModels/SettingsViewModel.idl";
+namespace FitBandTracker { [default_interface] runtimeclass SettingsPage : Microsoft.UI.Xaml.Controls.Page { SettingsPage(); FitBandTracker.SettingsViewModel ViewModel{ get; }; } }

@@ -1,0 +1,10 @@
+﻿<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <SolidColorBrush x:Key="StepsAccentBrush" Color="#00D4AA" />
+    <SolidColorBrush x:Key="HeartAccentBrush" Color="#FF4757" />
+    <SolidColorBrush x:Key="CaloriesAccentBrush" Color="#FFA502" />
+    <SolidColorBrush x:Key="SleepAccentBrush" Color="#7C5CFC" />
+    <SolidColorBrush x:Key="DistanceAccentBrush" Color="#00B4D8" />
+    <SolidColorBrush x:Key="ActiveAccentBrush" Color="#2ED573" />
+</ResourceDictionary>

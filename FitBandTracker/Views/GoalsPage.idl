@@ -1,0 +1,2 @@
+﻿import "ViewModels/GoalsViewModel.idl";
+namespace FitBandTracker { [default_interface] runtimeclass GoalsPage : Microsoft.UI.Xaml.Controls.Page { GoalsPage(); FitBandTracker.GoalsViewModel ViewModel{ get; }; } }

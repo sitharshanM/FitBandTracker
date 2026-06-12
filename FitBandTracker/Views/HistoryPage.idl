@@ -1,0 +1,2 @@
+﻿import "ViewModels/HistoryViewModel.idl";
+namespace FitBandTracker { [default_interface] runtimeclass HistoryPage : Microsoft.UI.Xaml.Controls.Page { HistoryPage(); FitBandTracker.HistoryViewModel ViewModel{ get; }; } }

@@ -1,0 +1,2 @@
+import "ViewModels/SleepViewModel.idl";
+namespace FitBandTracker { [default_interface] runtimeclass SleepPage : Microsoft.UI.Xaml.Controls.Page { SleepPage(); FitBandTracker.SleepViewModel ViewModel{ get; }; Microsoft.UI.Xaml.GridLength DoubleToGridLength(Double value); } }
